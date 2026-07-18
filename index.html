@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Template Canva — Alfian Gilang Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-600:#2A63FF;
+    --blue-700:#1E4FDB;
+    --blue-800:#123289;
+    --navy:#0B1E4D;
+    --ice:#EFF4FF;
+    --ice-2:#E2ECFF;
+    --white:#FFFFFF;
+    --ink:#14161A;
+    --ink-soft:#4A4E5A;
+    --border:#DCE5FA;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:56px 20px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  .bg-pattern{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:600px;
+  }
+  .eyebrow{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blue-700);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;
+    height:2px;
+    background:var(--blue-600);
+    display:inline-block;
+  }
+  h1{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:800;
+    font-size:clamp(28px,5vw,36px);
+    line-height:1.15;
+    color:var(--navy);
+    margin-bottom:14px;
+    letter-spacing:-0.01em;
+  }
+  .sub{
+    font-size:15px;
+    color:var(--ink-soft);
+    line-height:1.6;
+    margin-bottom:28px;
+    max-width:480px;
+  }
+  .info-box{
+    background:var(--ice);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px 20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:36px;
+  }
+  .info-item{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .info-label{
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--blue-700);
+  }
+  .info-val{
+    font-size:13px;
+    font-weight:500;
+    color:var(--navy);
+    line-height:1.4;
+  }
+  form{display:flex; flex-direction:column; gap:16px;}
+  .qcard{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px 22px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transition:border-color .2s ease;
+  }
+  .qcard:focus-within{border-color:var(--blue-600);}
+  .qhead{display:flex; gap:12px; align-items:flex-start;}
+  .qnum{
+    flex:0 0 auto;
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:var(--navy);
+    color:var(--white);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .qtext{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:15.5px;
+    color:var(--navy);
+    line-height:1.45;
+    padding-top:2px;
+  }
+  .qhint{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-left:38px;
+    margin-top:-10px;
+  }
+  .rating{
+    display:flex;
+    gap:8px;
+    margin-left:38px;
+  }
+  .rate-btn{
+    flex:1;
+    height:46px;
+    border-radius:12px;
+    border:1.5px solid var(--border);
+    background:var(--white);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .rate-btn:hover{border-color:var(--blue-600); color:var(--blue-700);}
+  .rate-btn.active{
+    background:var(--blue-600);
+    border-color:var(--blue-600);
+    color:var(--white);
+  }
+  .rate-labels{
+    display:flex;
+    justify-content:space-between;
+    margin-left:38px;
+    font-size:11px;
+    color:var(--ink-soft);
+    padding:0 2px;
+  }
+  textarea{
+    margin-left:38px;
+    width:calc(100% - 38px);
+    min-height:96px;
+    border-radius:12px;
+    border:1.5px solid var(--border);
+    padding:12px 14px;
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    color:var(--ink);
+    resize:vertical;
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  textarea:focus{border-color:var(--blue-600);}
+  textarea::placeholder{color:#9AA3B5;}
+  .identity-card{
+    background:var(--ice);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px 22px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .identity-title{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:15.5px;
+    color:var(--navy);
+  }
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .field label{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+  }
+  .field label .req{color:#C0392B;}
+  .field label .opt{
+    font-weight:500;
+    color:#9AA3B5;
+    text-transform:none;
+    letter-spacing:0;
+  }
+  .field input{
+    width:100%;
+    height:46px;
+    border-radius:12px;
+    border:1.5px solid var(--border);
+    padding:0 14px;
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    color:var(--ink);
+    background:var(--white);
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  .field input:focus{border-color:var(--blue-600);}
+  .field input::placeholder{color:#9AA3B5;}
+  .submit-btn{
+    margin-top:8px;
+    width:100%;
+    height:54px;
+    border:none;
+    border-radius:14px;
+    background:var(--navy);
+    color:var(--white);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.01em;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:background .2s ease, transform .1s ease;
+  }
+  .submit-btn:hover{background:var(--blue-700);}
+  .submit-btn:active{transform:scale(0.98);}
+  .submit-btn:disabled{background:#A9B6D4; cursor:not-allowed;}
+  .footnote{
+    text-align:center;
+    font-size:12px;
+    color:#9AA3B5;
+    margin-top:18px;
+  }
+  .error-msg{
+    margin-left:38px;
+    font-size:12px;
+    color:#C0392B;
+    display:none;
+  }
+  /* success state */
+  .success-view{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:60px 20px 20px;
+  }
+  .check-wrap{
+    width:88px;
+    height:88px;
+    border-radius:50%;
+    background:var(--ice);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:26px;
+    position:relative;
+  }
+  .check-wrap svg{width:44px; height:44px;}
+  .check-circle{
+    stroke:var(--blue-600);
+    stroke-width:2;
+    fill:none;
+    stroke-dasharray:166;
+    stroke-dashoffset:166;
+    animation:draw 0.6s ease forwards;
+  }
+  .check-mark{
+    stroke:var(--blue-600);
+    stroke-width:3;
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:48;
+    stroke-dashoffset:48;
+    animation:draw 0.35s ease forwards 0.55s;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .dot{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--blue-600);
+    opacity:0;
+  }
+  .success-view h2{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:800;
+    font-size:24px;
+    color:var(--navy);
+    margin-bottom:12px;
+  }
+  .success-view p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    line-height:1.65;
+    max-width:400px;
+  }
+  @media (max-width:480px){
+    .info-box{grid-template-columns:1fr; gap:10px;}
+    .qhint, .rating, .rate-labels, textarea{margin-left:0; width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<svg class="bg-pattern" viewBox="0 0 800 1400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="720" cy="60" r="180" fill="#EFF4FF"/>
+  <circle cx="760" cy="120" r="90" fill="#E2ECFF"/>
+  <path d="M700,0 C620,90 640,220 760,260 C880,300 820,120 700,0 Z" fill="#F5F8FF"/>
+  <circle cx="40" cy="1320" r="150" fill="#EFF4FF"/>
+  <path d="M-40,1250 C40,1180 140,1220 150,1330 C160,1440 -20,1420 -40,1250 Z" fill="#E2ECFF"/>
+  <g stroke="#DCE5FA" stroke-width="1.5" fill="none" opacity="0.7">
+    <path d="M660,40 Q740,90 700,180"/>
+    <path d="M90,1260 Q160,1310 120,1400"/>
+  </g>
+</svg>
+
+<div class="wrap">
+
+  <div id="formView">
+    <div class="eyebrow">Template feedback · Alfian Gilang</div>
+    <h1>Gimana pengalaman kamu pakai templatenya?</h1>
+    <p class="sub">Feedback kamu bantu banget buat evaluasi kualitas template ke depannya. Yuk isi form singkat ini, cuma butuh waktu sebentar kok!</p>
+
+    <div class="info-box">
+      <div class="info-item">
+        <span class="info-label">Durasi</span>
+        <span class="info-val">± 2 menit</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Cara isi</span>
+        <span class="info-val">Pilih angka 1–5 buat tiap pertanyaan, lalu tulis saran di kolom terakhir</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Data kamu</span>
+        <span class="info-val">Terjamin kerahasiaannya, hanya digunakan untuk keperluan evaluasi internal</span>
+      </div>
+    </div>
+
+    <form id="feedbackForm">
+
+      <div class="identity-card">
+        <div class="identity-title">Data diri</div>
+        <div class="field">
+          <label for="namaInput">Nama <span class="req">*</span></label>
+          <input type="text" id="namaInput" placeholder="Nama lengkap kamu" required>
+        </div>
+        <div class="field">
+          <label for="emailInput">Email <span class="opt">(opsional)</span></label>
+          <input type="email" id="emailInput" placeholder="nama@email.com">
+        </div>
+        <div class="field">
+          <label for="teleponInput">No. telepon <span class="opt">(opsional)</span></label>
+          <input type="tel" id="teleponInput" placeholder="0812xxxxxxx">
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qnum">1</div>
+          <div class="qtext">Gimana kesan kamu soal desain & tampilan templatenya secara keseluruhan?</div>
+        </div>
+        <div class="rating" data-question="q1">
+          <button type="button" class="rate-btn" data-value="1">1</button>
+          <button type="button" class="rate-btn" data-value="2">2</button>
+          <button type="button" class="rate-btn" data-value="3">3</button>
+          <button type="button" class="rate-btn" data-value="4">4</button>
+          <button type="button" class="rate-btn" data-value="5">5</button>
+        </div>
+        <div class="rate-labels"><span>Kurang oke</span><span>Keren banget</span></div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qnum">2</div>
+          <div class="qtext">Seberapa gampang template ini kamu edit & sesuaikan di Canva?</div>
+        </div>
+        <div class="rating" data-question="q2">
+          <button type="button" class="rate-btn" data-value="1">1</button>
+          <button type="button" class="rate-btn" data-value="2">2</button>
+          <button type="button" class="rate-btn" data-value="3">3</button>
+          <button type="button" class="rate-btn" data-value="4">4</button>
+          <button type="button" class="rate-btn" data-value="5">5</button>
+        </div>
+        <div class="rate-labels"><span>Ribet</span><span>Gampang banget</span></div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qnum">3</div>
+          <div class="qtext">Menurut kamu, harga template ini sepadan sama kualitas yang kamu dapat?</div>
+        </div>
+        <div class="rating" data-question="q3">
+          <button type="button" class="rate-btn" data-value="1">1</button>
+          <button type="button" class="rate-btn" data-value="2">2</button>
+          <button type="button" class="rate-btn" data-value="3">3</button>
+          <button type="button" class="rate-btn" data-value="4">4</button>
+          <button type="button" class="rate-btn" data-value="5">5</button>
+        </div>
+        <div class="rate-labels"><span>Kurang sepadan</span><span>Worth it banget</span></div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qnum">4</div>
+          <div class="qtext">Seberapa besar kemungkinan kamu bakal beli lagi atau rekomendasiin ke temen?</div>
+        </div>
+        <div class="rating" data-question="q4">
+          <button type="button" class="rate-btn" data-value="1">1</button>
+          <button type="button" class="rate-btn" data-value="2">2</button>
+          <button type="button" class="rate-btn" data-value="3">3</button>
+          <button type="button" class="rate-btn" data-value="4">4</button>
+          <button type="button" class="rate-btn" data-value="5">5</button>
+        </div>
+        <div class="rate-labels"><span>Kecil banget</span><span>Pasti deh</span></div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qnum">5</div>
+          <div class="qtext">Ada saran, kritik, atau request template yang pengen kamu sampein?</div>
+        </div>
+        <div class="qhint">Tulis bebas di sini ya, nggak wajib panjang kok.</div>
+        <textarea id="q5" placeholder="Contoh: request warna pastel buat template feed, atau tambahin size story juga..."></textarea>
+      </div>
+
+      <div class="error-msg" id="errorMsg">Yuk isi dulu rating di setiap pertanyaan sebelum kirim ya 🙏</div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Kirim feedback</button>
+      <div class="footnote">Makasih udah luangin waktu buat ngisi form ini ✨</div>
+    </form>
+  </div>
+
+  <div class="success-view" id="successView">
+    <div class="check-wrap">
+      <svg viewBox="0 0 52 52">
+        <circle class="check-circle" cx="26" cy="26" r="24"/>
+        <path class="check-mark" d="M15 27 L23 35 L38 18"/>
+      </svg>
+    </div>
+    <h2>Makasih banyak, feedback kamu diterima!</h2>
+    <p>Review kamu berarti banget buat aku terus improve kualitas template ke depannya. Sampai jumpa di template berikutnya! 🙌</p>
+  </div>
+
+</div>
+
+<script>
+  // Ganti URL di bawah ini dengan Web App URL dari Google Apps Script kamu
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykXhJ8fIQLC8kaM9QsJ3xgU_jIKerE4Z3kWmilJix8aUVBdJ-OjcAa_7L_r5p5M4LqeQ/exec";
+
+  const ratings = { q1: null, q2: null, q3: null, q4: null };
+
+  document.querySelectorAll('.rating').forEach(group => {
+    const qKey = group.dataset.question;
+    group.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ratings[qKey] = btn.dataset.value;
+        document.getElementById('errorMsg').style.display = 'none';
+      });
+    });
+  });
+
+  const form = document.getElementById('feedbackForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nama = document.getElementById('namaInput').value.trim();
+    const incompleteRatings = Object.values(ratings).some(v => v === null);
+
+    if (!nama) {
+      document.getElementById('errorMsg').textContent = "Nama wajib diisi dulu ya sebelum kirim 🙏";
+      document.getElementById('errorMsg').style.display = 'block';
+      document.getElementById('namaInput').focus();
+      return;
+    }
+    if (incompleteRatings) {
+      document.getElementById('errorMsg').textContent = "Yuk isi dulu rating di setiap pertanyaan sebelum kirim ya 🙏";
+      document.getElementById('errorMsg').style.display = 'block';
+      return;
+    }
+
+    const payload = {
+      nama: nama,
+      email: document.getElementById('emailInput').value.trim(),
+      telepon: document.getElementById('teleponInput').value.trim(),
+      q1_desain: ratings.q1,
+      q2_kemudahan_edit: ratings.q2,
+      q3_harga_sepadan: ratings.q3,
+      q4_rekomendasi: ratings.q4,
+      q5_saran: document.getElementById('q5').value.trim(),
+      timestamp: new Date().toISOString()
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Mengirim...";
+
+    try {
+      if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("http")) {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      }
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').style.display = 'flex';
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Kirim feedback";
+      document.getElementById('errorMsg').textContent = "Gagal ngirim, coba lagi ya.";
+      document.getElementById('errorMsg').style.display = 'block';
+    }
+  });
+</script>
+
+</body>
+</html>
